@@ -1,0 +1,14 @@
+.logo {
+  align-self: center;
+}
+
+.tagline {
+  color: var(--color-text-muted);
+}
+
+.notice {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-text-muted);
+  border-radius: 0.5rem;
+  background-color: var(--color-background);
+}

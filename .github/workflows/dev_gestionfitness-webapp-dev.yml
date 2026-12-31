@@ -39,6 +39,10 @@ jobs:
 
       - name: Compilar
         run: npm run build
+        env:
+          VITE_API_BASE_URL: https://gestionfitness-api-dev.victorioustree-d5ae3223.brazilsouth.azurecontainerapps.io
+          VITE_API_SCOPE: api://bc4d4d47-b88c-4351-8aa9-29d08a7b146a/access_as_user
+          VITE_USE_MOCK_API: 'false'
 
       # Solo se publica la carpeta dist (archivos estáticos), no el repo ni node_modules
       - name: Subir el build
