@@ -31,13 +31,15 @@ function isCreateScenario(value: string | null): value is MockCreateScenario {
 export function captureMockScenarioFromUrl(search: string = window.location.search): void {
   if (!import.meta.env.DEV) return
   const params = new URLSearchParams(search)
-  const value = params.get('mock')
-  if (isScenario(value)) {
-    sessionStorage.setItem(SCENARIO_KEY, value)
+    const value = params.get('mock')
+  const scenario = SCENARIOS.find((s) => s === value)
+  if (scenario) {
+    sessionStorage.setItem(SCENARIO_KEY, scenario)
   }
   const createValue = params.get('mockCreate')
-  if (isCreateScenario(createValue)) {
-    sessionStorage.setItem(CREATE_SCENARIO_KEY, createValue)
+  const createScenario = CREATE_SCENARIOS.find((s) => s === createValue)
+  if (createScenario) {
+    sessionStorage.setItem(CREATE_SCENARIO_KEY, createScenario)
   }
 }
 
